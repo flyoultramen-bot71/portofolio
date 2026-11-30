@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyoultramen Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--h:218;--bg:#141a2b;--card:#1c2440;--ink:#e6ebf8;--mut:#8f9bbd;--a:hsl(var(--h) 80% 68%);--b:hsl(calc(var(--h) + 40) 75% 65%);--c:hsl(calc(var(--h) - 35) 85% 70%)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,hsl(var(--h) 45% 22%),var(--bg));background-attachment:fixed;color:var(--ink);min-height:100vh;line-height:1.8}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:110px 20px 30px}
+#bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:12px;align-items:center;padding:8px 18px;border-radius:99px;background:#1a2138e6;backdrop-filter:blur(8px);box-shadow:0 6px 24px #0006;font:500 14px 'JetBrains Mono',monospace;color:var(--a)}
+#bar i{width:1px;height:16px;background:#fff3}
+#bat{display:flex;gap:7px;align-items:center;color:var(--mut)}
+.bt{width:22px;height:11px;border:1.5px solid var(--a);border-radius:3px;position:relative;padding:1px}
+.bt:after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:var(--a);border-radius:0 2px 2px 0}
+.bt b{display:block;height:100%;width:100%;background:var(--a);border-radius:1px}
+#prof{position:fixed;top:10px;left:12px;z-index:21;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--a);box-shadow:0 0 18px hsl(var(--h) 80% 60%/.5);background:var(--card)}
+header{text-align:center;margin-bottom:40px}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;letter-spacing:-2px;line-height:1.1;background:linear-gradient(90deg,var(--a),var(--c),var(--b),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.tag{color:var(--mut);margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:.9rem}
+.card{background:linear-gradient(160deg,#1f2847,var(--card));border-radius:24px;padding:30px;box-shadow:0 10px 40px #0005,inset 0 1px #ffffff12;margin-bottom:28px}
+.card p{margin-bottom:16px;color:#cdd5ee}
+.card p:last-child{margin:0}
+.k{color:var(--a);font-weight:600}.k2{color:var(--c);font-weight:600}.k3{color:var(--b);font-weight:600}.k4{color:#ffd88a;font-weight:600}
+h2{font-size:1.5rem;margin-bottom:16px}
+h2 span{color:var(--a)}
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.soc a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:#ffffff0a;color:var(--ink);text-decoration:none;transition:.25s;border:1px solid #ffffff10}
+.soc a:hover{transform:translateY(-3px);background:#ffffff16;border-color:var(--a);box-shadow:0 8px 22px hsl(var(--h) 80% 50%/.25)}
+.soc svg{width:26px;height:26px;flex:none;stroke:var(--a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #ffffff18;background:#131a30;color:var(--ink);font:inherit;outline:0;transition:.2s}
+input:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px hsl(var(--h) 80% 60%/.2)}
+textarea{min-height:130px;resize:vertical}
+button{padding:14px;border:0;border-radius:14px;font:800 1rem 'Bricolage Grotesque';color:#10172b;cursor:pointer;background:linear-gradient(90deg,var(--a),var(--c));transition:.2s}
+button:hover{filter:brightness(1.1);transform:translateY(-2px)}
+button:disabled{opacity:.6}
+#msg{font-size:.9rem;min-height:1.2em}
+footer{position:relative;z-index:1;text-align:center;padding:30px 20px 40px;color:var(--mut);font-size:.9rem;border-top:1px solid #ffffff12;max-width:900px;margin:0 auto}
+footer b{color:var(--a)}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<img id="prof" src="assets/profile.jpg" alt="Profil" onerror="this.style.opacity=.4">
+
+<div id="bar">
+  <span id="clk">00:00:00</span><i></i>
+  <span id="bat"><span class="bt"><b id="lv"></b></span><span id="pc">00%</span></span>
+</div>
+
+<main class="wrap">
+  <header>
+    <h1>Flyoultramen Dev</h1>
+    <p class="tag">// developer · store · security · hosting</p>
+  </header>
+
+  <section class="card">
+    <p>Halo, selamat datang di rumah digital <span class="k">Flyoultramen Dev</span>. Di sini kami ngumpulin semua hal yang kami kerjain sehari-hari: ngoding website, ngerakit bot, sampai ngurusin server. Semuanya dibuat dengan prinsip sederhana, yaitu <span class="k2">rapi, cepat, dan nggak ribet</span> buat dipakai. Kami percaya produk digital yang bagus itu bukan yang paling banyak fiturnya, tapi yang paling enak dipakai dan jarang bikin pusing penggunanya.</p>
+    <p>Lewat <span class="k3">Flyovlyoffc Store</span>, kami menyediakan sewa bot WhatsApp, panel Pterodactyl, dan VPS dengan konfigurasi yang sudah dirapikan dari awal. Setiap layanan dicek satu per satu secara manual sebelum diserahkan, jadi kamu tinggal pakai tanpa perlu ngoprek dari nol. Untuk transaksi, tersedia juga <span class="k">rekber</span> supaya pembeli dan penjual sama-sama aman, plus dukungan cepat kalau ada kendala di tengah jalan.</p>
+    <p>Di sisi lain, kami cukup serius soal <span class="k2">cyber security</span>. Mulai dari amankan akun, rapihin konfigurasi server, sampai kebiasaan kecil kayak update rutin dan pembatasan akses, semuanya kami terapin di setiap proyek. Layanan <span class="k4">hosting website</span> kami juga dirancang stabil dengan uptime yang dijaga, supaya website kamu tetap hidup saat dibuka siapa pun, kapan pun, tanpa drama koneksi putus tiba-tiba.</p>
+    <p>Kalau kamu butuh website baru, bot yang andal, atau sekadar ingin konsultasi soal keamanan dan server, jangan sungkan hubungi kami lewat kanal di bawah. Komunitas kami juga terbuka buat <span class="k3">tester bot</span> dan siapa saja yang mau belajar bareng, berbagi ilmu, dan tumbuh sama-sama sebagai developer yang <span class="k">terus berkembang</span>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Sosial <span>Media</span></h2>
+    <div class="soc" id="soc"></div>
+  </section>
+
+  <section class="card">
+    <h2>Report for <span>Problems</span></h2>
+    <form id="f">
+      <input name="nama" placeholder="Nama kamu" required maxlength="80">
+      <input name="email" type="email" placeholder="Email kamu" required maxlength="120">
+      <textarea name="pesan" placeholder="Tulis pesan atau kendala kamu..." required maxlength="2000"></textarea>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off">
+      <button id="sb">Kirim Laporan</button>
+      <div id="msg"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> <b>Flyoultramen Dev</b> · Flyovlyoffc Store</p>
+</footer>
+
+<script>
+// ===== Sosial media (isi link di sini) =====
+const I={
+ wa:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8L4 20z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-1-.5-1.7-1.200-2.200-2.200l.7-1-1-2L9 9z"/>',
+ ch:'<path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
+ st:'<path d="M4 8l2-4h12l2 4M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8M4 8h16"/><path d="M9 12a3 3 0 0 0 6 0"/>',
+ gr:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.500"/><path d="M3 20c0-3.500 3-6 6-6s6 2.500 6 6M15 15c3 0 6 1.500 6 5"/>',
+ tt:'<path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500"/><path d="M14 4c.5 2.500 2 4 5 4.200"/>',
+ ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.800" cy="7.200" r=".6"/>',
+ tg:'<path d="M21 4L3 11l6 2.200L11 20l3-4 5 3.500L21 4z"/><path d="M9 13.200L21 4"/>'
+};
+const L=[
+ ['WhatsApp','wa','https://wa.me/6281344404966'],['Saluran Information','ch','https://whatsapp.com/channel/0029Vb9W7AP297589NrOsZ3U'],['Flyovlyoffc Store','st','https://chat.whatsapp.com/DcxBQmT0jMr1xRmpg2HK4q?s=cl&p=a&iam=2'],
+ ['Grup Main & Tester Bot','gr','https://chat.whatsapp.com/GBJ11dExwiKJPsF7Ps3SAU?s=cl&p=a&iam=2'],['Official TikTok','tt','https://www.tiktok.com/@flyoultramen?_r=1&_t=ZS-9BpUgZMUW3y'],['Official Instagram','ig','https://www.instagram.com/flyospiderman?dmpr=MWNleTVzdW5rNXBsaQ=='],['Telegram Account','tg','https://t.me/flyovlyultramen']
+];
+document.getElementById('soc').innerHTML=L.map(([n,i,u])=>`<a href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${I[i]}</svg><span>${n}</span></a>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ===== Jam & baterai =====
+const p2=n=>String(n).padStart(2,'0');
+setInterval(()=>{const d=new Date();clk.textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`},1000);
+(function(){const d=new Date();clk.textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`})();
+if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const v=Math.round(b.level*100);pc.textContent=p2(v)+'%';lv.style.width=v+'%';lv.style.background=v<20&&!b.charging?'#ff7a8a':''};u();b.onlevelchange=b.onchargingchange=u});
+
+// ===== Warna dinamis =====
+let h=218;setInterval(()=>{h=218+Math.sin(Date.now()/5000)*28;document.documentElement.style.setProperty('--h',h.toFixed(1))},120);
+
+// ===== Partikel =====
+const cv=document.getElementById('bg'),x=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(80,W*H/16000|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.8}))}
+addEventListener('resize',rs);rs();
+const m={x:-999,y:-999};addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+(function t(){x.clearRect(0,0,W,H);const c=`hsl(${h} 85% 72%`;
+for(const a of P){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+ x.fillStyle=c+')';x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill();
+ for(const b of P){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=c+` / ${(1-d/130)*.45})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ const d=Math.hypot(a.x-m.x,a.y-m.y);if(d<160){x.strokeStyle=c+` / ${(1-d/160)*.6})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}}
+requestAnimationFrame(t)})();
+
+// ===== Form laporan =====
+// Laporan dikirim ke email ini lewat layanan FormSubmit.
+const T='naufal.suharjo@gmail.com';
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const fd=new FormData(f);if(fd.get('_honey'))return;
+ fd.append('_subject','Laporan baru dari Flyoultramen Dev');fd.append('_captcha','false');fd.append('_template','table');
+ sb.disabled=true;sb.textContent='Mengirim...';msg.style.color='';
+ try{const r=await fetch('https://formsubmit.co/ajax/'+T,{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json();
+  if(r.ok&&String(j.success)==='true'){msg.style.color='#7be0b0';msg.textContent='Laporan terkirim. Terima kasih!';f.reset()}else throw 0}
+ catch{msg.style.color='#ff9aa8';msg.textContent='Gagal mengirim, coba lagi sebentar.'}
+ sb.disabled=false;sb.textContent='Kirim Laporan'});
+</script>
+</body>
+</html>
